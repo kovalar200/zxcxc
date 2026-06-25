@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if is_admin %}Админ Панель{% else %}Обычная панель{% endif %}</title>
+</head>
+<body>
+    <!-- Вывод сообщений -->
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: {% if message.tags == 'success' %}green{% else %}red{% endif %};">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        сортировка
+        <button type="submit" name="sort" value="asc">от А до Я</button>
+        <button type="submit" name="sort" value="desc">от Я до А</button>
+        <br>
+        <select name="findcategory">
+            <option value="">Все</option>
+            <option value="1">Ребенок</option>
+            <option value="2">Пенсионер</option>
+            <option value="3">Взрослый</option>
+        </select>
+        <br>
+        <input type="text" name="findPhone" placeholder="Поиск по телефону">
+        <br>
+        <input type="submit" value="Найти">
+    </form>
+    <table border="1">
+        <tr>
+            {% if is_admin %}<th>ID</th>{% endif %}
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Номер телефона</th>
+            <th>Дата рождения</th>
+            <th>Пол</th>
+            <th>Категория</th>
+        </tr>
+        {% for p in people %}
+        <tr>
+            {% if is_admin %}<td>{{ p.id }}</td>{% endif %}
+            <td>{{ p.sirName }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.phoneNumber }}</td>
+            <td>{{ p.birthday }}</td>
+            <td>{{ p.gender.name }}</td>
+            <td>{{ p.category.name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <!-- Только для админа -->
+    {% if is_admin %}
+        <!-- ДОБАВЛЕНИЕ -->
+        <h3>Добавление пользователя</h3>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="addname" placeholder="Имя" required>
+            <br>
+            <input type="text" name="addsirName" placeholder="Фамилия" required>
+            <br>
+            <input type="text" name="addphone" placeholder="Телефон" required>
+            <br>
+            <input type="date" name="addbirthday" required>
+            <br>
+            <select name="addgender" required>
+                <option value="">Выберите пол</option>
+                {% for gender in genders %}
+                    <option value="{{ gender.id }}">{{ gender.name }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <select name="addcategory" required>
+                <option value="">Выберите категорию</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <input type="submit" value="Добавить">
+        </form>
+        <br>
+        <!-- УДАЛЕНИЕ -->
+        <h3>Удаление пользователя</h3>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="del" placeholder="Имя пользователя для удаления" required>
+            <br>
+            <input type="submit" value="Удалить">
+        </form>
+        <br>
+        <!-- РЕДАКТИРОВАНИЕ -->
+        <h3>Редактирование пользователя</h3>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="edit_id" placeholder="ID пользователя" required>
+            <br>
+            <input type="text" name="edit_name" placeholder="Новое имя" required>
+            <br>
+            <input type="text" name="edit_sirName" placeholder="Новая фамилия" required>
+            <br>
+            <input type="text" name="edit_phone" placeholder="Новый телефон" required>
+            <br>
+            <input type="date" name="edit_birthday" required>
+            <br>
+            <select name="edit_gender" required>
+                <option value="">Выберите пол</option>
+                {% for gender in genders %}
+                    <option value="{{ gender.id }}">{{ gender.name }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <select name="edit_category" required>
+                <option value="">Выберите категорию</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <input type="submit" value="Редактировать">
+        </form>
+    {% endif %}
+    <br>
+</body>
+</html>

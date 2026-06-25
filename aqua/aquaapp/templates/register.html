@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Регистрация</h2>
+<form method="post">
+    <input type="text" name="lr" value="{{ query }}" placeholder="Логин" required>
+    <br>
+    <br>
+    <input type="text" name="pr1" value="{{ query }}" placeholder="Пароль" required>
+    <br>
+    <br>
+    <input type="text" name="pr2" value="{{ query }}" placeholder="Подтверждение Пароля" required>
+    <br>
+    <br>
+    <input type="text" name="name" value="{{ query }}" placeholder="Имя" required>
+    <br>
+    <br>
+    <input type="text" name="sirName" value="{{ query }}" placeholder="Фамилия" required>
+    <br>
+    <br>
+    <input type="text" name="phone" value="{{ query }}" placeholder="Телефон" required>
+    <br>
+    <br>
+    <input type="date" name="birthday" value="{{ query }}" placeholder="День рождения" required>
+    <br>
+    <br>
+    <select name="category">
+        <option value="1">Ребенок</option>
+        <option value="2">Пенсионер</option>
+        <option value="3">Взрослый</option>
+    </select>
+    <br>
+    <br>
+    <select name="gender">
+        <option value="1">Мужчина</option>
+        <option value="2">Женщина</option>
+    </select>
+    <br>
+    <br>
+    <select name="logintype">
+        <option value="1">Администратор</option>
+        <option value="2">Клиент</option>
+    </select>
+    <br>
+    <br>
+    <button type="submit">Жми</button>
+</form>
+</body>
+ {% if messages %}
+            {% for message in messages %}
+                    {{ message }}
+            {% endfor %}
+        {% endif %}
+<h4><a style="color:black; text-decoration: none;" href="{% url 'login' %}">У меня есть аккаунт</a></h4>
+</html>

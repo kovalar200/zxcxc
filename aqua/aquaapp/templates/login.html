@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Вход</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="ll" value="{{ query }}" placeholder="Логин" required>
+    <br>
+    <br>
+    <input type="text" name="pl" value="{{ query }}" placeholder="Пароль" required>
+    <br>
+    <br>
+    <button type="submit">Жми</button>
+</form>
+{% if messages %}
+    {% for message in messages %}
+        {{ message }}
+    {% endfor %}
+{% endif %}
+<h4><a style="color:black; text-decoration: none;" href="{% url 'register' %}">У меня нет аккаунта</a></h4>
+</body>
+</html>
